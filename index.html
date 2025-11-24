@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <h1>Attendance System</h1>
+
+  <!-- Student Selection -->
+  <div class="card">
+    <h2>Select Student</h2>
+    <select id="studentSelect" onchange="updateSelectedStudent()"></select>
+  </div>
+
+  <!-- Attendance Buttons -->
+  <div class="card">
+    <h2>Mark Attendance</h2>
+    <p id="selectedName">Select a student to mark attendance</p>
+    <button class="status-btn present" onclick="markAttendance('present')">Present</button>
+    <button class="status-btn absent" onclick="markAttendance('absent')">Absent</button>
+    <button class="status-btn leave" onclick="markAttendance('leave')">Leave</button>
+  </div>
+
+  <!-- Date Picker -->
+  <div class="card">
+    <h2>Select Date</h2>
+    <input type="date" id="attendanceDate" onchange="updateSelectedStudent()">
+  </div>
+
+  <!-- Monthly Report -->
+  <div class="card">
+    <h2>Monthly Report</h2>
+    <select id="reportStudent"></select>
+    <button onclick="generateReport()">View Report</button>
+    <div id="reportResult"></div>
+  </div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
